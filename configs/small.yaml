@@ -1,0 +1,24 @@
+# Curriculum stage 1: 2 EVs, 1-hour steps, no battery, no transformer limit.
+# Only the keys that differ from full.yaml are listed.
+base: configs/full.yaml
+name: small
+
+episode:
+  dt_hours: 1.0
+
+ev:
+  n_slots: 2
+  max_sessions_per_day: 3
+
+house:
+  scale: 0.25
+
+battery:
+  enabled: false
+
+transformer:
+  s_rated_kva: 25.0
+  enforce: false
+
+reward:
+  cost_scale: 50.0

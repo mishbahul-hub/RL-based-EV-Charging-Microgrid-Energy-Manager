@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.venv/
+.env
+.pytest_cache/
+*.egg-info/
+
+# data and outputs (regenerate with the build scripts)
+data/raw/
+data/processed/
+runs/
+results/
+deploy_logs/

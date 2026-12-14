@@ -1,0 +1,20 @@
+# Time-of-Day tariff for the microgrid (Rs./kWh).
+#
+# PLACEHOLDER RATES: check them against the current APDCL tariff order
+# published by the Assam Electricity Regulatory Commission (AERC) before
+# reporting results. The band structure follows the 2023 Indian ToD rules:
+# peak at least 10-20 % above normal, cheaper off-peak / solar hours.
+#
+# Each band: [start_hour, end_hour) in local time (IST). Bands may wrap past midnight.
+name: assam_tod_placeholder
+normal_rate: 7.00
+bands:
+  - {name: off_peak, start: 22, end: 6,  rate: 5.60}   # -20 %
+  - {name: normal,   start: 6,  end: 17, rate: 7.00}
+  - {name: peak,     start: 17, end: 22, rate: 8.40}   # +20 %
+# Optional solar-hours discount (set enabled: true to use it). Applied on top of the bands above.
+solar_discount:
+  enabled: false
+  start: 9
+  end: 17
+  factor: 0.90

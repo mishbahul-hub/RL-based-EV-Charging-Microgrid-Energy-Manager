@@ -1,0 +1,58 @@
+# Curriculum stage 2: the full hostel microgrid.
+name: full
+
+data:
+  source: synthetic            # folder under data/processed/
+  dir: data/processed
+
+episode:
+  start_hour: 9                # episode = 09:00 -> 09:00 next day (home sessions stay inside one episode)
+  dt_hours: 0.25               # 15-minute steps -> 96 steps per episode
+
+ev:
+  n_slots: 8
+  p_max_kw: 7.2
+  eta: 0.92
+  max_sessions_per_day: null   # null = use every session in the data
+
+pv:
+  kwp: 30.0
+
+house:
+  scale: 1.0                   # multiplies house_kw from the data
+
+battery:
+  enabled: true
+  capacity_kwh: 30.0
+  p_max_kw: 15.0
+  eta_ch: 0.95
+  eta_dis: 0.95
+  soc_min: 0.10
+  soc_max: 0.90
+  soc_init: 0.50
+
+transformer:
+  s_rated_kva: 63.0
+  pf: 0.95
+  enforce: true                # false = no overload penalty (curriculum stage 1)
+
+grid:
+  export_price: 0.0            # Rs./kWh paid for power sent back to the grid
+
+tariff: configs/tariff_assam.yaml
+
+reward:
+  cost_scale: 100.0            # all penalties are in Rs.; the sum is divided by this
+  lambda_overload: 50.0        # Rs. per kWh drawn above the transformer limit
+  lambda_unmet: 40.0           # Rs. per kWh an EV is short at departure
+  lambda_battery: 1.5          # Rs. per kWh of battery throughput (wear)
+  laxity_shaping: 0.0          # optional dense penalty for negative-laxity EVs (0 = off)
+  subtract_base_cost: true     # reward only the extra cost caused by EV + battery decisions
+                               # (house-only cost is outside the agent's control; same optimal policy, less noise)
+
+safety:
+  enabled: false               # project actions onto the transformer limit inside the env
+
+obs:
+  price_lookahead_h: [1, 2, 3, 4]
+  pv_lookahead_h: [1, 2]

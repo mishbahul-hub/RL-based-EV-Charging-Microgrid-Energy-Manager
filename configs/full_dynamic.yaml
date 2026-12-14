@@ -1,0 +1,7 @@
+# Full microgrid with synthetic IEX-like day-ahead prices (15-min, changing every day).
+# Build the data first:  python -m evmg.data.build --price dynamic
+base: configs/full.yaml
+name: full_dynamic
+
+data:
+  source: synthetic_dynamic
